@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> 🥈 Maître des Écritures</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Police Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <!-- HEADER -->
+
+        <div class="text-center mb-5">
+
+            <h1 class="logo display-3 fw-bold">
+                 🥈 Maître des Écritures
+            </h1>
+
+            <p class="subtitle lead">
+                <span class="verse"> Toi, Daniel, tiens secrètes ces paroles, et scelle le livre jusqu'au temps de la fin. Plusieurs alors le liront, et la connaissance augmentera.</span>
+                <small class="verse-ref">Daniel 12:4</small>
+            </p>
+
+        </div>
+
+        <!-- CATÉGORIES -->
+
+        <div class="row g-3 mb-5">
+
+            <div class="col-lg-4 col-md-6">
+                <button class="btn btn-primary btn-lg w-100 category-btn"
+                    onclick="startQuiz('ancien')">
+                    📜 Ancien Testament
+                </button>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <button class="btn btn-primary btn-lg w-100 category-btn"
+                    onclick="startQuiz('nouveau')">
+                    ✝️ Nouveau Testament
+                </button>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <button class="btn btn-primary btn-lg w-100 category-btn"
+                    onclick="startQuiz('prophetes')">
+                    🔮 Prophètes
+                </button>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <button class="btn btn-primary btn-lg w-100 category-btn"
+                    onclick="startQuiz('rois')">
+                    👑 Rois
+                </button>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <button class="btn btn-primary btn-lg w-100 category-btn"
+                    onclick="startQuiz('apotres')">
+                    🕊️ Apôtres
+                </button>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <button class="btn btn-primary btn-lg w-100 category-btn"
+                    onclick="startQuiz('apocalypse')">
+                    🔥 Apocalypse
+                </button>
+            </div>
+
+        </div>
+
+        <!-- QUIZ -->
+
+        <div id="quizBox"
+            class="card shadow-lg border-0 glass d-none">
+
+            <div class="card-body p-4">
+
+                <!-- SCORE + TIMER -->
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div id="score"
+                        class="badge bg-success fs-5 p-3">
+                        Score : 0
+                    </div>
+
+                    <div id="timer"
+                        class="badge bg-warning text-dark fs-4 p-3">
+                        90
+                    </div>
+
+                </div>
+
+                <!-- PROGRESSION -->
+
+                <div class="progress mb-4"
+                    style="height:25px;">
+
+                    <div id="progressBar"
+                        class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                        role="progressbar"
+                        style="width:0%">
+                    </div>
+
+                </div>
+
+                <!-- QUESTION -->
+
+                <h2 id="question"
+                    class="text-center mb-4">
+                </h2>
+
+                <!-- RÉPONSES -->
+
+                <div id="answers"
+                    class="d-grid gap-3">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RESULTAT -->
+
+        <div id="result"
+            class="card shadow-lg border-0 glass text-center mt-5 d-none">
+
+            <div class="card-body p-4">
+
+                <h2 class="mb-4">
+                    🏆 Résultat
+                </h2>
+
+                <div id="finalScore"></div>
+
+                <div class="mt-4">
+
+                    <button class="btn btn-success btn-lg me-2"
+                        onclick="location.reload()">
+                        🔄 Rejouer
+                    </button>
+
+                    <button class="btn btn-danger btn-lg"
+                        onclick="resetProgress()">
+                        🗑️ Réinitialiser
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Quiz -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
