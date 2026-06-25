@@ -61,7 +61,7 @@ body{
 }
 
 .verse:before{
-    content: "“";
+    content: "";
     font-size:2.6rem;
     line-height:1;
     position:absolute;
@@ -135,7 +135,7 @@ body{
 }
 
 .category-btn::before{
-    content:'';
+    content:"";
     position:absolute;
     top:0;
     left:-100%;
