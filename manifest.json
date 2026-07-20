@@ -1,8 +1,8 @@
 {
   "name": "Maître des Écritures",
-  "short_name": "Écritures",
+  "short_name": "Maître des Écritures",
   "description": "Application chrétienne de quiz bibliques",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F8FAFC",
@@ -14,7 +14,7 @@
       "type": "image/png"
     },
     {
-      "src": "icon/icon-192.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
