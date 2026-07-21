@@ -85,6 +85,30 @@ if ("serviceWorker" in navigator) {
         </div>
     </div>
 
+    <!-- POPUP FÉLICITATIONS NIVEAU -->
+    <div id="levelUpPopup" class="levelup-overlay d-none">
+        <div class="levelup-card">
+            <div class="levelup-confetti">✨ 🎉 ✨</div>
+            <h2 class="levelup-title">FÉLICITATIONS !</h2>
+            <p class="levelup-subtitle">Vous avez terminé le niveau <strong id="levelCurrentLabel"></strong> avec succès.</p>
+
+            <div id="levelUpUnlockBox" class="levelup-unlock-box">
+                <span class="levelup-check">✅</span>
+                <span>Le niveau est validé !</span>
+            </div>
+
+            <p id="levelUpNextText" class="levelup-next-text"></p>
+
+            <blockquote id="levelUpVerse" class="levelup-verse">
+                « Continue dans les choses que tu as apprises. »<br><strong>2 Timothée 3:14</strong>
+            </blockquote>
+
+            <div class="levelup-actions">
+                <button id="levelUpContinueBtn" class="btn btn-success btn-lg rounded-pill w-100">Continuer ➜</button>
+            </div>
+        </div>
+    </div>
+
     <div class="container py-5">
 
         <!-- HEADER -->

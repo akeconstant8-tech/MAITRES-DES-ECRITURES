@@ -220,11 +220,17 @@ function checkAnswer(index) {
         updateLives();
     }
 
-    explication.innerHTML = `
+    const goodAnswerBlock = index === q.c
+        ? `
         <div class="answer-highlight">
             <span class="answer-label">✅ Bonne réponse</span>
             <p class="answer-text">${q.a[q.c]}</p>
         </div>
+        `
+        : "";
+
+    explication.innerHTML = `
+        ${goodAnswerBlock}
 
         <div class="verse-card">
             <div class="verse-card-header">
@@ -278,7 +284,6 @@ function updateProgress() {
 
 // -------------------- RÉSULTAT --------------------
 function showResult() {
-
     document.getElementById("quizBox").classList.add("d-none");
     document.getElementById("result").classList.remove("d-none");
 
@@ -297,6 +302,7 @@ function showResult() {
     }
 
     let leveledUp = false;
+    let unlockedLevel = null;
 
     if (lives <= 0) {
         message = "❌ Partie terminée : vous avez perdu vos 5 vies";
@@ -314,6 +320,7 @@ function showResult() {
         if (nextLevel && !unlockLevels[nextLevel]) {
             unlockLevels[nextLevel] = true;
             leveledUp = true;
+            unlockedLevel = nextLevel;
         }
 
         saveProgress();
@@ -335,10 +342,60 @@ function showResult() {
             setTimeout(() => playSound(soundLevelUp), 2200);
             setTimeout(() => playSound(soundUnlock), 3300);
         }
+
+        if (lives > 0) {
+            if (currentCategory === "apocalypse" && percent >= requiredScore) {
+                setTimeout(() => showFinalMasterPopup(), 500);
+            } else if (unlockedLevel) {
+                setTimeout(() => showLevelUpPopup(currentCategory, unlockedLevel), 500);
+            }
+        }
     } else {
         playSound(soundWrong);
         setTimeout(() => playSound(soundLock), 700);
     }
+}
+
+function showLevelUpPopup(currentLevel, nextLevel) {
+    const popup = document.getElementById("levelUpPopup");
+    const currentLabel = document.getElementById("levelCurrentLabel");
+    const nextText = document.getElementById("levelUpNextText");
+    const verse = document.getElementById("levelUpVerse");
+    const continueBtn = document.getElementById("levelUpContinueBtn");
+
+    if (!popup || !currentLabel || !nextText || !verse || !continueBtn) return;
+
+    currentLabel.textContent = getCategoryLabel(currentLevel);
+    nextText.innerHTML = `Vous accédez maintenant au niveau suivant : <strong>${getCategoryLabel(nextLevel)}</strong>`;
+    verse.innerHTML = `« Continue dans les choses que tu as apprises. »<br><strong>2 Timothée 3:14</strong>`;
+    continueBtn.textContent = "Continuer ➜";
+    continueBtn.onclick = closeLevelUpPopup;
+
+    popup.classList.remove("d-none");
+}
+
+function showFinalMasterPopup() {
+    const popup = document.getElementById("levelUpPopup");
+    const currentLabel = document.getElementById("levelCurrentLabel");
+    const nextText = document.getElementById("levelUpNextText");
+    const verse = document.getElementById("levelUpVerse");
+    const continueBtn = document.getElementById("levelUpContinueBtn");
+
+    if (!popup || !currentLabel || !nextText || !verse || !continueBtn) return;
+
+    currentLabel.textContent = "Apocalypse";
+    nextText.innerHTML = `<strong>Vous avez terminé tous les niveaux.</strong><br>Vous êtes devenu Maître des Écritures !`;
+    verse.innerHTML = `« Que la parole du Christ habite en vous abondamment. »<br><strong>Colossiens 3:16</strong>`;
+    continueBtn.textContent = "Rejouer ↺";
+    continueBtn.onclick = () => location.reload();
+
+    popup.classList.remove("d-none");
+}
+
+function closeLevelUpPopup() {
+    const popup = document.getElementById("levelUpPopup");
+    if (!popup) return;
+    popup.classList.add("d-none");
 }
 
 // -------------------- RESET --------------------
