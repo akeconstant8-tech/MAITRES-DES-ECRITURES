@@ -1,8 +1,7 @@
-# TODO - Correction complète du projet "Maître des Écritures"
+# TODO - Refonte layout modèle capture (sidebar + topbar + quiz)
 
-- [x] Corriger `script.js` (erreurs JS bloquantes, logique quiz, score, progression, explications, sons)
-- [x] Corriger `manifest.json` (icônes 192/512 correctes, start_url compatible)
-- [x] Corriger `service-worker.js` (fichiers réellement existants, stratégie offline fiable)
-- [x] Vérifier cohérence `index.html` avec les IDs/classes utilisés
-- [x] Vérifier styles essentiels `style.css` (classes utilisées par le JS)
-- [x] Mettre à jour TODO après modifications
+- [ ] Restructurer `index.html` en layout complet type capture
+- [ ] Conserver les IDs JS existants (score, lives, question, answers, progressBar)
+- [ ] Ajouter le style complet sombre/vert/or dans `style.css`
+- [ ] Adapter responsive desktop/tablette/mobile
+- [ ] Vérifier cohérence avec logique quiz existante (5 vies, score, progression)

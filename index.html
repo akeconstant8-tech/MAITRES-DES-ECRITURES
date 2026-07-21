@@ -39,6 +39,52 @@ if ("serviceWorker" in navigator) {
 
 <body>
 
+    <!-- POPUP INSTALLATION -->
+    <div id="installPopup" class="install-popup-overlay d-none">
+        <div class="install-popup-card">
+            <button id="closeInstallPopup" class="install-close-btn" aria-label="Fermer">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="install-header">
+                <div class="install-app-icon-wrap">
+                    <img src="icon/icon-192.png" alt="Maître des Écritures" class="install-app-icon">
+                </div>
+
+                <div class="install-header-text">
+                    <p class="install-small-title">Installer</p>
+                    <h2 class="install-main-title">Maître des<br>Écritures</h2>
+                    <p class="install-subtitle">Accédez rapidement à vos quiz bibliques, même depuis votre écran d'accueil.</p>
+                </div>
+            </div>
+
+            <div class="install-shots">
+                <div class="install-shot-card">📖<span>Accueil</span></div>
+                <div class="install-shot-card">❓<span>Question</span></div>
+                <div class="install-shot-card">🏆<span>Résultat</span></div>
+            </div>
+
+            <div class="install-benefits">
+                <div class="install-benefit">
+                    <span class="install-benefit-icon">⚡</span>
+                    <p><strong>Accès rapide</strong><br>Ouvrez l’app en un seul clic.</p>
+                </div>
+                <div class="install-benefit">
+                    <span class="install-benefit-icon">📴</span>
+                    <p><strong>Fonctionne hors ligne</strong><br>Jouez même sans connexion.</p>
+                </div>
+                <div class="install-benefit">
+                    <span class="install-benefit-icon">🛡️</span>
+                    <p><strong>Sûr et protégée</strong><br>100% sécurisée et privée.</p>
+                </div>
+            </div>
+
+            <button id="installAppBtn" class="install-main-btn"><i class="bi bi-download"></i> Installer l’application</button>
+            <button id="laterInstallBtn" class="install-later-btn">Plus tard</button>
+            <p class="install-footer-note"><i class="bi bi-lock"></i> Légère, rapide et sécurisée</p>
+        </div>
+    </div>
+
     <div class="container py-5">
 
         <!-- HEADER -->
@@ -58,50 +104,80 @@ if ("serviceWorker" in navigator) {
 
         <!-- CATÉGORIES -->
 
-        <div class="row g-3 mb-5">
+        <div id="categoriesGrid" class="row g-3 mb-5">
 
             <div class="col-lg-4 col-md-6">
                 <button class="btn btn-primary btn-lg w-100 category-btn"
-                    onclick="startQuiz('ancien')">
+                    onclick="openCategoryCard('ancien')">
                     📜 Ancien Testament
                 </button>
             </div>
 
             <div class="col-lg-4 col-md-6">
                 <button class="btn btn-primary btn-lg w-100 category-btn"
-                    onclick="startQuiz('nouveau')">
+                    onclick="openCategoryCard('nouveau')">
                     ✝️ Nouveau Testament
                 </button>
             </div>
 
             <div class="col-lg-4 col-md-6">
                 <button class="btn btn-primary btn-lg w-100 category-btn"
-                    onclick="startQuiz('prophetes')">
+                    onclick="openCategoryCard('prophetes')">
                     🔮 Prophètes
                 </button>
             </div>
 
             <div class="col-lg-4 col-md-6">
                 <button class="btn btn-primary btn-lg w-100 category-btn"
-                    onclick="startQuiz('rois')">
+                    onclick="openCategoryCard('rois')">
                     👑 Rois
                 </button>
             </div>
 
             <div class="col-lg-4 col-md-6">
                 <button class="btn btn-primary btn-lg w-100 category-btn"
-                    onclick="startQuiz('apotres')">
+                    onclick="openCategoryCard('apotres')">
                     🕊️ Apôtres
                 </button>
             </div>
 
             <div class="col-lg-4 col-md-6">
                 <button class="btn btn-primary btn-lg w-100 category-btn"
-                    onclick="startQuiz('apocalypse')">
+                    onclick="openCategoryCard('apocalypse')">
                     🔥 Apocalypse
                 </button>
             </div>
 
+        </div>
+
+        <!-- FICHE CATÉGORIE -->
+
+        <div id="categoryCard" class="card shadow-lg border-0 glass d-none mb-5">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h2 id="categoryCardTitle" class="mb-0 fw-bold"></h2>
+                    <button class="btn btn-light rounded-pill px-3" onclick="closeCategoryCard()">✕</button>
+                </div>
+
+                <p id="categoryCardSubtitle" class="text-muted mb-4"></p>
+
+                <div class="category-info-list">
+                    <div class="category-info-item"><span>📘</span><p id="categoryCountInfo"></p></div>
+                    <div class="category-info-item"><span>❤️</span><p>5 vies</p></div>
+                    <div class="category-info-item"><span>🎯</span><p>Score minimum: 70%</p></div>
+                    <div class="category-info-item"><span>🏆</span><p id="categoryRewardInfo"></p></div>
+                </div>
+
+                <blockquote class="category-verse-box mt-4">
+                    « Toute Écriture est inspirée de Dieu et utile pour enseigner, convaincre, corriger et instruire dans la justice. »
+                    <strong>2 Timothée 3:16</strong>
+                </blockquote>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button id="startFromCardBtn" class="btn btn-success btn-lg rounded-pill">▶ Commencer le quiz</button>
+                    <button class="btn btn-outline-secondary btn-lg rounded-pill" onclick="closeCategoryCard()">← Retour</button>
+                </div>
+            </div>
         </div>
 
         <!-- QUIZ -->
@@ -120,9 +196,9 @@ if ("serviceWorker" in navigator) {
                         Score : 0
                     </div>
 
-                    <div id="timer"
-                        class="badge bg-warning text-dark fs-4 p-3">
-                        90
+                    <div id="lives"
+                        class="badge bg-danger fs-5 p-3">
+                        ❤️❤️❤️❤️❤️
                     </div>
 
                 </div>

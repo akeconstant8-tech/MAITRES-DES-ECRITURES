@@ -31,10 +31,13 @@ function stopSound(sound) {
 let currentQuestion = 0;
 let score = 0;
 let timer = null;
-let timeLeft = 90;
+let lives = 5;
 let currentCategory = "";
 let quizQuestions = [];
 let questionAnswered = false;
+let deferredPrompt = null;
+let selectedCategory = null;
+const askedQuestionsSession = new Set();
 
 const unlockLevels = {
     ancien: true,
@@ -70,6 +73,62 @@ function shuffle(array) {
 }
 
 // -------------------- DÉMARRAGE --------------------
+function getQuestionKey(q) {
+    return `${q.q}__${q.ref || ""}`;
+}
+
+function getCategoryLabel(category) {
+    return {
+        ancien: "Ancien Testament",
+        nouveau: "Nouveau Testament",
+        prophetes: "Prophètes",
+        rois: "Rois",
+        apotres: "Apôtres",
+        apocalypse: "Apocalypse"
+    }[category] || category;
+}
+
+function openCategoryCard(category) {
+    const isUnlocked = unlockLevels[category];
+    const card = document.getElementById("categoryCard");
+    const title = document.getElementById("categoryCardTitle");
+    const subtitle = document.getElementById("categoryCardSubtitle");
+    const countInfo = document.getElementById("categoryCountInfo");
+    const rewardInfo = document.getElementById("categoryRewardInfo");
+    const startBtn = document.getElementById("startFromCardBtn");
+
+    selectedCategory = category;
+
+    title.textContent = getCategoryLabel(category);
+    subtitle.textContent = isUnlocked
+        ? "Bienvenue dans ce niveau de Maître des Écritures."
+        : "Niveau verrouillé. Terminez l'étape précédente pour débloquer.";
+    countInfo.textContent = `${questions[category].length} questions bibliques`;
+    rewardInfo.textContent = category === "apocalypse"
+        ? "Récompense finale : Couronne du Maître"
+        : `Récompense : Déblocage de ${getCategoryLabel({
+            ancien: "nouveau",
+            nouveau: "prophetes",
+            prophetes: "rois",
+            rois: "apotres",
+            apotres: "apocalypse"
+        }[category] || "niveau suivant")}`;
+
+    startBtn.disabled = !isUnlocked;
+    startBtn.textContent = isUnlocked ? "▶ Commencer le quiz" : "🔒 Niveau verrouillé";
+    startBtn.onclick = () => {
+        if (isUnlocked) startQuiz(category);
+    };
+
+    document.getElementById("categoriesGrid").classList.add("d-none");
+    card.classList.remove("d-none");
+}
+
+function closeCategoryCard() {
+    document.getElementById("categoryCard").classList.add("d-none");
+    document.getElementById("categoriesGrid").classList.remove("d-none");
+}
+
 function startQuiz(category) {
     if (!unlockLevels[category]) {
         playSound(soundLock);
@@ -78,28 +137,36 @@ function startQuiz(category) {
     }
 
     currentCategory = category;
-    quizQuestions = shuffle([...questions[category]]);
+    const availableQuestions = questions[category].filter(q => !askedQuestionsSession.has(getQuestionKey(q)));
+
+    if (availableQuestions.length === 0) {
+        alert("⚠️ Toutes les questions uniques de cette rubrique ont déjà été utilisées dans cette session. Rechargez la page pour recommencer une nouvelle session.");
+        return;
+    }
+
+    quizQuestions = shuffle([...availableQuestions]);
     currentQuestion = 0;
     score = 0;
-    timeLeft = 90;
+    lives = 5;
     questionAnswered = false;
 
+    document.getElementById("categoryCard").classList.add("d-none");
     document.getElementById("quizBox").classList.remove("d-none");
     document.getElementById("result").classList.add("d-none");
     document.getElementById("score").textContent = "Score : 0";
-    document.getElementById("timer").textContent = "90";
+    document.getElementById("lives").textContent = "❤️❤️❤️❤️❤️";
     document.getElementById("explication").classList.add("d-none");
     document.getElementById("explication").innerHTML = "";
     document.getElementById("progressBar").style.width = "0%";
 
     loadQuestion();
-    startTimer();
 }
 
 // -------------------- QUESTION --------------------
 function loadQuestion() {
     const q = quizQuestions[currentQuestion];
     questionAnswered = false;
+    askedQuestionsSession.add(getQuestionKey(q));
 
     document.getElementById("question").innerHTML = `
         <small>Question ${currentQuestion + 1} / ${quizQuestions.length}</small>
@@ -151,6 +218,8 @@ function checkAnswer(index) {
         playSound(soundCorrect);
     } else {
         playSound(soundWrong);
+        lives--;
+        document.getElementById("lives").textContent = "❤️".repeat(Math.max(lives, 0));
     }
 
     explication.innerHTML = `
@@ -180,6 +249,11 @@ function checkAnswer(index) {
     document.getElementById("score").textContent = `Score : ${score}`;
 
     setTimeout(() => {
+        if (lives <= 0) {
+            showResult();
+            return;
+        }
+
         currentQuestion++;
 
         if (currentQuestion < quizQuestions.length) {
@@ -202,30 +276,7 @@ function updateProgress() {
 
 // -------------------- TIMER --------------------
 function startTimer() {
-    clearInterval(timer);
-    stopSound(soundTimer);
-
-    soundTimer.loop = true;
-    soundTimer.play().catch(() => {});
-
-    const timerEl = document.getElementById("timer");
-    timerEl.textContent = timeLeft;
-    timerEl.classList.remove("timer-warning");
-
-    timer = setInterval(() => {
-        timeLeft--;
-        timerEl.textContent = timeLeft;
-
-        if (timeLeft <= 10) {
-            timerEl.classList.add("timer-warning");
-        }
-
-        if (timeLeft <= 0) {
-            clearInterval(timer);
-            stopSound(soundTimer);
-            showResult();
-        }
-    }, 1000);
+    // Minuterie supprimée : système basé sur 5 vies
 }
 
 // -------------------- RÉSULTAT --------------------
@@ -252,7 +303,9 @@ function showResult() {
 
     let leveledUp = false;
 
-    if (percent >= requiredScore) {
+    if (lives <= 0) {
+        message = "❌ Partie terminée : vous avez perdu vos 5 vies";
+    } else if (percent >= requiredScore) {
         message = "✅ Niveau validé";
 
         const nextLevel = {
@@ -299,7 +352,81 @@ function resetProgress() {
     location.reload();
 }
 
+// -------------------- POPUP INSTALLATION PWA --------------------
+function hideInstallPopup(saveChoice = false) {
+    const popup = document.getElementById("installPopup");
+    if (!popup) return;
+    popup.classList.add("d-none");
+    if (saveChoice) {
+        localStorage.setItem("installPopupDismissed", "1");
+    }
+}
+
+function showInstallPopup() {
+    const popup = document.getElementById("installPopup");
+    if (!popup) return;
+    popup.classList.remove("d-none");
+}
+
+function setupInstallPopup() {
+    const installBtn = document.getElementById("installAppBtn");
+    const closeBtn = document.getElementById("closeInstallPopup");
+    const laterBtn = document.getElementById("laterInstallBtn");
+    const popup = document.getElementById("installPopup");
+
+    if (!installBtn || !closeBtn || !laterBtn || !popup) return;
+
+    closeBtn.addEventListener("click", () => hideInstallPopup(true));
+    laterBtn.addEventListener("click", () => hideInstallPopup(true));
+
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) hideInstallPopup(true);
+    });
+
+    installBtn.addEventListener("click", async () => {
+        // Navigateurs compatibles (Chrome/Edge/Android)
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            hideInstallPopup(true);
+            return;
+        }
+
+        // iOS / Safari : pas de beforeinstallprompt
+        const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isiOS) {
+            alert("📲 Sur iPhone/iPad : appuie sur Partager puis « Sur l’écran d’accueil ».");
+        } else {
+            alert("💻 Sur ordinateur : utilise le menu du navigateur (installer l’application / ajouter à l’écran d’accueil).");
+        }
+        hideInstallPopup(true);
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        hideInstallPopup(true);
+    });
+
+    // Affichage automatique pour aider tous les joueurs (desktop/tablette/téléphone)
+    const dismissed = localStorage.getItem("installPopupDismissed");
+    const alreadyInstalled =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+    if (!dismissed && !alreadyInstalled) {
+        setTimeout(() => showInstallPopup(), 1200);
+    }
+}
+
 // -------------------- INIT --------------------
 window.onload = function () {
     loadProgress();
+    setupInstallPopup();
+    stopSound(soundTimer);
 };
