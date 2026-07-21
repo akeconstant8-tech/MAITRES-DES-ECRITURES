@@ -6,5 +6,8 @@
 - [x] Ajouter logique popup final “Maître des Écritures”
 - [x] Conserver intact le système 5 vies et la logique existante
 - [ ] Vérifier l’intégration (flow niveaux + fermeture popup + continuité)
-- [ ] Ne pas afficher la bonne réponse lorsque le joueur se trompe
+- [x] Ne pas afficher la bonne réponse lorsque le joueur se trompe
 - [ ] Améliorer le design global (rendu premium / senior)
+- [ ] Renforcer le responsive téléphone/tablette (zéro débordement)
+- [ ] Ajuster les popups/cartes/boutons pour petits écrans
+- [ ] Vérifier les sections clés en responsive (accueil, quiz, résultats, popups)

@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+*::before,*::after{box-sizing:border-box}
 :root{
 --primary:#16A34A;
 --primary-dark:#0F5132;
@@ -16,12 +17,14 @@ background:linear-gradient(180deg,#F6FBF6,#E8F8ED);
 color:var(--text);
 min-height:100vh;
 overflow-x:hidden;
+width:100%;
 }
 .logo{
-font-size:clamp(2.2rem,5vw,4rem);
+font-size:clamp(2rem,5vw,4rem);
 font-weight:800;
 color:var(--primary-dark);
 text-align:center;
+word-break:break-word;
 }
 .subtitle{text-align:center;color:#475569}
 .verse{
@@ -43,6 +46,8 @@ backdrop-filter:blur(8px);
 border-radius:22px;
 border:1px solid #d8f0df;
 box-shadow:0 12px 30px rgba(0,0,0,.08);
+max-width:100%;
+overflow:hidden;
 }
 .category-btn{
 background:linear-gradient(135deg,var(--primary),var(--primary-dark))!important;
@@ -74,10 +79,12 @@ transform:translateX(120%);
 .category-btn:active{
 transform:translateY(-1px);
 }
-#score,#timer{
+#score,#timer,#lives{
 border-radius:999px;
 padding:12px 20px!important;
 font-weight:700;
+max-width:100%;
+white-space:nowrap;
 }
 .timer-warning{
 animation:pulse 1s infinite;
@@ -102,6 +109,8 @@ font-size:1.45rem;
 font-weight:700;
 box-shadow:0 8px 24px rgba(0,0,0,.08);
 margin-bottom:18px;
+overflow-wrap:anywhere;
+word-break:break-word;
 }
 .answer-btn{
 width:100%;
@@ -114,6 +123,8 @@ font-weight:600;
 text-align:left;
 transition:all .22s ease;
 box-shadow:0 6px 14px rgba(15,23,42,.06);
+overflow-wrap:anywhere;
+word-break:break-word;
 }
 .answer-btn:hover{
 transform:translateY(-2px);
@@ -478,6 +489,7 @@ color:#fff!important;
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:12px;
+    width:100%;
 }
 .category-info-item{
     display:flex;
@@ -522,6 +534,7 @@ color:#fff!important;
 }
 .levelup-card{
     width:min(460px,100%);
+    max-width:100%;
     background:#fff;
     border-radius:24px;
     border:1px solid #e5e7eb;
@@ -529,6 +542,7 @@ color:#fff!important;
     padding:22px 18px;
     text-align:center;
     animation:fade .25s ease;
+    overflow:hidden;
 }
 .levelup-confetti{
     font-size:1.3rem;
@@ -577,13 +591,33 @@ color:#fff!important;
     font-weight:700;
 }
 
+@media(max-width:992px){
+    .container{
+        padding-inline:14px;
+    }
+
+    .category-info-list{
+        grid-template-columns:1fr;
+    }
+
+    .install-popup-card{
+        width:min(96vw,720px);
+    }
+
+    .levelup-overlay{
+        padding:12px;
+    }
+}
+
 @media(max-width:768px){
     .container{
-        padding:18px;
+        padding:16px 12px;
     }
 
     #question{
-        font-size:1.15rem;
+        font-size:1.05rem;
+        padding:14px;
+        line-height:1.4;
     }
 
     .category-btn{
@@ -618,7 +652,7 @@ color:#fff!important;
     }
 
     .install-shots{
-        grid-template-columns:1fr 1fr 1fr;
+        grid-template-columns:1fr;
         gap:8px;
     }
 
@@ -628,7 +662,7 @@ color:#fff!important;
     }
 
     .install-benefits{
-        grid-template-columns:1fr 1fr 1fr;
+        grid-template-columns:1fr;
         gap:8px;
     }
 
@@ -641,7 +675,22 @@ color:#fff!important;
     }
 
     .install-later-btn{
-        font-size:1.2rem;
+        font-size:1rem;
+    }
+
+    #score,#lives{
+        font-size:.92rem!important;
+        padding:9px 12px!important;
+    }
+
+    .answer-btn{
+        padding:13px;
+        font-size:.95rem;
+    }
+
+    .category-btn{
+        padding:14px 12px;
+        font-size:.95rem;
     }
 
     .levelup-card{
