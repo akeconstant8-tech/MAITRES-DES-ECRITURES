@@ -5,7 +5,6 @@
 // -------------------- SONS --------------------
 const soundCorrect = new Audio("sounds/freesound_community-correct-6033.mp3");
 const soundWrong = new Audio("sounds/freesound_community-buzzerwav-14769.mp3");
-const soundTimer = new Audio("sounds/universfield-clock-ticking-149907.mp3");
 const soundClick = new Audio("sounds/universfield-computer-mouse-click-352734.mp3");
 const soundSuccess = new Audio("sounds/meldix-success-340660.mp3");
 const soundApplause = new Audio("sounds/pwlpl-applause-sound-effect-521104.mp3");
@@ -30,7 +29,6 @@ function stopSound(sound) {
 // -------------------- ÉTAT DU JEU --------------------
 let currentQuestion = 0;
 let score = 0;
-let timer = null;
 let lives = 5;
 let currentCategory = "";
 let quizQuestions = [];
@@ -154,7 +152,7 @@ function startQuiz(category) {
     document.getElementById("quizBox").classList.remove("d-none");
     document.getElementById("result").classList.add("d-none");
     document.getElementById("score").textContent = "Score : 0";
-    document.getElementById("lives").textContent = "❤️❤️❤️❤️❤️";
+    updateLives();
     document.getElementById("explication").classList.add("d-none");
     document.getElementById("explication").innerHTML = "";
     document.getElementById("progressBar").style.width = "0%";
@@ -219,7 +217,7 @@ function checkAnswer(index) {
     } else {
         playSound(soundWrong);
         lives--;
-        document.getElementById("lives").textContent = "❤️".repeat(Math.max(lives, 0));
+        updateLives();
     }
 
     explication.innerHTML = `
@@ -267,6 +265,10 @@ function checkAnswer(index) {
     }, 1300);
 }
 
+function updateLives() {
+    document.getElementById("lives").textContent = "❤️".repeat(Math.max(lives, 0));
+}
+
 // -------------------- PROGRESSION --------------------
 function updateProgress() {
     if (!quizQuestions.length) return;
@@ -274,15 +276,8 @@ function updateProgress() {
     document.getElementById("progressBar").style.width = `${percent}%`;
 }
 
-// -------------------- TIMER --------------------
-function startTimer() {
-    // Minuterie supprimée : système basé sur 5 vies
-}
-
 // -------------------- RÉSULTAT --------------------
 function showResult() {
-    clearInterval(timer);
-    stopSound(soundTimer);
 
     document.getElementById("quizBox").classList.add("d-none");
     document.getElementById("result").classList.remove("d-none");
@@ -428,5 +423,4 @@ function setupInstallPopup() {
 window.onload = function () {
     loadProgress();
     setupInstallPopup();
-    stopSound(soundTimer);
 };
