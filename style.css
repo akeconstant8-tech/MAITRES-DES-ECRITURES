@@ -591,6 +591,13 @@ color:#fff!important;
     font-weight:700;
 }
 
+.result-actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
 @media(max-width:992px){
     .container{
         padding-inline:14px;
@@ -700,5 +707,10 @@ color:#fff!important;
 
     .levelup-title{
         font-size:1.55rem;
+    }
+
+    .result-actions .btn{
+        width:100%;
+        margin:0!important;
     }
 }

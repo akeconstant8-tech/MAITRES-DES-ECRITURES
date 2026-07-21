@@ -11,3 +11,5 @@
 - [ ] Renforcer le responsive téléphone/tablette (zéro débordement)
 - [ ] Ajuster les popups/cartes/boutons pour petits écrans
 - [ ] Vérifier les sections clés en responsive (accueil, quiz, résultats, popups)
+- [ ] Ajouter bouton “niveau suivant” dans l’écran résultat
+- [ ] Lier ce bouton au lancement direct du quiz suivant

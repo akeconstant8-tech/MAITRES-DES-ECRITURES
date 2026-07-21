@@ -303,13 +303,14 @@ function showResult() {
 
     let leveledUp = false;
     let unlockedLevel = null;
+    let nextLevel = null;
 
     if (lives <= 0) {
         message = "❌ Partie terminée : vous avez perdu vos 5 vies";
     } else if (percent >= requiredScore) {
         message = "✅ Niveau validé";
 
-        const nextLevel = {
+        nextLevel = {
             ancien: "nouveau",
             nouveau: "prophetes",
             prophetes: "rois",
@@ -335,6 +336,12 @@ function showResult() {
         <h2>${badge}</h2>
     `;
 
+    const nextLevelBtn = document.getElementById("nextLevelBtn");
+    if (nextLevelBtn) {
+        nextLevelBtn.classList.add("d-none");
+        nextLevelBtn.onclick = null;
+    }
+
     if (percent >= requiredScore) {
         playSound(soundSuccess);
         setTimeout(() => playSound(soundApplause), 900);
@@ -344,6 +351,15 @@ function showResult() {
         }
 
         if (lives > 0) {
+            if (nextLevel && unlockLevels[nextLevel] && nextLevelBtn) {
+                nextLevelBtn.textContent = `➡ ${getCategoryLabel(nextLevel)}`;
+                nextLevelBtn.classList.remove("d-none");
+                nextLevelBtn.onclick = () => {
+                    document.getElementById("result").classList.add("d-none");
+                    startQuiz(nextLevel);
+                };
+            }
+
             if (currentCategory === "apocalypse" && percent >= requiredScore) {
                 setTimeout(() => showFinalMasterPopup(), 500);
             } else if (unlockedLevel) {

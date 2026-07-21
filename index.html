@@ -269,11 +269,15 @@ if ("serviceWorker" in navigator) {
 
                 <div id="finalScore"></div>
 
-                <div class="mt-4">
+                <div class="mt-4 result-actions">
 
-                    <button class="btn btn-success btn-lg me-2"
+                    <button class="btn btn-success btn-lg"
                         onclick="location.reload()">
                         🔄 Rejouer
+                    </button>
+
+                    <button id="nextLevelBtn" class="btn btn-primary btn-lg d-none">
+                        ➡ Continuer
                     </button>
 
                     <button class="btn btn-danger btn-lg"
